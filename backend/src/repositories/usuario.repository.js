@@ -67,4 +67,27 @@ async function actualizarContrasena(id, contrasenaHash) {
   );
 }
 
-module.exports = { buscarPorCorreo, crear, buscarParaLogin, registrarFallo, reiniciarIntentos, actualizarContrasena };
+// HU-05: datos del perfil de un usuario
+async function buscarPorId(id) {
+  const resultado = await pool.query(
+    'SELECT id, nombre, correo, rol, foto_url, latitud, longitud FROM usuario WHERE id = $1',
+    [id]
+  );
+  return resultado.rows[0];
+}
+
+// HU-05: guarda los cambios del perfil y devuelve el perfil actualizado
+async function actualizarPerfil(id, { nombre, fotoUrl, latitud, longitud }) {
+  const resultado = await pool.query(
+    `UPDATE usuario SET nombre = $2, foto_url = $3, latitud = $4, longitud = $5
+      WHERE id = $1
+      RETURNING id, nombre, correo, rol, foto_url, latitud, longitud`,
+    [id, nombre, fotoUrl, latitud, longitud]
+  );
+  return resultado.rows[0];
+}
+
+module.exports = {
+  buscarPorCorreo, crear, buscarParaLogin, registrarFallo, reiniciarIntentos,
+  actualizarContrasena, buscarPorId, actualizarPerfil,
+};
