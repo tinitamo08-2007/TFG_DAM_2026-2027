@@ -7,6 +7,7 @@ const express = require('express');
 const pool = require('./db');
 const authRoutes = require('./routes/auth.routes');
 const usuarioRoutes = require('./routes/usuario.routes');
+const politicaRoutes = require('./routes/politica.routes');
 
 const app = express();
 const PUERTO = process.env.PORT || 3000;
@@ -36,6 +37,9 @@ app.use('/api/v1/auth', authRoutes);
 
 // Rutas del perfil de usuario (HU-05), solo con sesión iniciada
 app.use('/api/v1/usuarios', usuarioRoutes);
+
+// Política de privacidad (HU-06), pública
+app.use('/api/v1/politica-privacidad', politicaRoutes);
 
 // Arrancamos el servidor
 app.listen(PUERTO, () => {

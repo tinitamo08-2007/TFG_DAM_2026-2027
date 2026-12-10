@@ -22,6 +22,8 @@ function formatear(fila) {
     fotoUrl: fila.foto_url,
     latitud: fila.latitud === null ? null : Number(fila.latitud),
     longitud: fila.longitud === null ? null : Number(fila.longitud),
+    // HU-06: cuándo aceptó la política de privacidad (solo viene al ver el perfil)
+    politicaAceptadaEn: fila.politica_aceptada_en,
   };
 }
 
