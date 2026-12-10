@@ -6,6 +6,7 @@ require('dotenv').config({ quiet: true });
 const express = require('express');
 const pool = require('./db');
 const authRoutes = require('./routes/auth.routes');
+const usuarioRoutes = require('./routes/usuario.routes');
 
 const app = express();
 const PUERTO = process.env.PORT || 3000;
@@ -32,6 +33,9 @@ app.get('/health/db', async (req, res) => {
 
 // Rutas de autenticación (registro, y más adelante inicio de sesión)
 app.use('/api/v1/auth', authRoutes);
+
+// Rutas del perfil de usuario (HU-05), solo con sesión iniciada
+app.use('/api/v1/usuarios', usuarioRoutes);
 
 // Arrancamos el servidor
 app.listen(PUERTO, () => {
