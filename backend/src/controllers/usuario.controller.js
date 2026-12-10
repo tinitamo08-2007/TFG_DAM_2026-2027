@@ -29,4 +29,14 @@ async function editarPerfil(req, res) {
   }
 }
 
-module.exports = { verPerfil, editarPerfil };
+// HU-07: eliminar mi cuenta
+async function eliminarCuenta(req, res) {
+  try {
+    await usuarioService.eliminarCuenta(req.usuario.id, req.body);
+    res.status(200).json({ mensaje: 'Cuenta eliminada' });
+  } catch (error) {
+    responderError(res, error, 'Error al eliminar la cuenta:');
+  }
+}
+
+module.exports = { verPerfil, editarPerfil, eliminarCuenta };

@@ -13,4 +13,7 @@ router.get('/me', exigirSesion, usuarioController.verPerfil);
 // PUT /api/v1/usuarios/me  -> editar mi perfil
 router.put('/me', exigirSesion, usuarioController.editarPerfil);
 
+// DELETE /api/v1/usuarios/me  -> eliminar mi cuenta (HU-07, pide la contraseña)
+router.delete('/me', exigirSesion, usuarioController.eliminarCuenta);
+
 module.exports = router;

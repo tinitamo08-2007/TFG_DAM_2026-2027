@@ -87,7 +87,18 @@ async function actualizarPerfil(id, { nombre, fotoUrl, latitud, longitud }) {
   return resultado.rows[0];
 }
 
+// HU-07: hash de la contraseña de un usuario (para confirmar antes de borrar la cuenta)
+async function buscarHashPorId(id) {
+  const resultado = await pool.query('SELECT contrasena_hash FROM usuario WHERE id = $1', [id]);
+  return resultado.rows[0] && resultado.rows[0].contrasena_hash;
+}
+
+// HU-07: borra el usuario. Sus sesiones y tokens de recuperación se borran solos (ON DELETE CASCADE)
+async function eliminar(id) {
+  await pool.query('DELETE FROM usuario WHERE id = $1', [id]);
+}
+
 module.exports = {
   buscarPorCorreo, crear, buscarParaLogin, registrarFallo, reiniciarIntentos,
-  actualizarContrasena, buscarPorId, actualizarPerfil,
+  actualizarContrasena, buscarPorId, actualizarPerfil, buscarHashPorId, eliminar,
 };

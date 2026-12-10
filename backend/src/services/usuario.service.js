@@ -1,6 +1,7 @@
 // src/services/usuario.service.js
 // Capa de SERVICIOS del perfil (HU-05): reglas de negocio.
 
+const bcrypt = require('bcryptjs');
 const usuarioRepository = require('../repositories/usuario.repository');
 
 function crearError(status, mensaje, campos) {
@@ -77,4 +78,19 @@ async function editarPerfil(id, datos) {
   return formatear(fila);
 }
 
-module.exports = { verPerfil, editarPerfil };
+// HU-07: elimina la cuenta, pero solo si se confirma con la contraseña
+async function eliminarCuenta(id, { contrasena }) {
+  if (!contrasena) {
+    throw crearError(400, 'Introduce tu contraseña para confirmar');
+  }
+  const hash = await usuarioRepository.buscarHashPorId(id);
+  if (!hash) {
+    throw crearError(404, 'Usuario no encontrado');
+  }
+  if (!(await bcrypt.compare(contrasena, hash))) {
+    throw crearError(401, 'La contraseña no es correcta');
+  }
+  await usuarioRepository.eliminar(id);
+}
+
+module.exports = { verPerfil, editarPerfil, eliminarCuenta };
